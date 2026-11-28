@@ -1,0 +1,42 @@
+name: daily-paper
+on:
+  schedule:
+    # 每天 UTC 22:00 = 北京时间次日 06:00
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 生成今天的报纸
+        run: node scripts/generate-edition.mjs
+        env:
+          ARTICLE_BUDGET: '16'
+          TRANSLATE_BUDGET: '4500'
+      - name: 整理发布目录
+        run: |
+          mkdir -p _site
+          cp index.html edition.json _site/
+          ls -lh _site
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+      - name: 上传页面
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
