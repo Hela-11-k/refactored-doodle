@@ -1,0 +1,30 @@
+{
+  "grade": "大三",
+  "majors": ["计算机/AI"],
+  "csTracks": ["AI/机器学习", "系统/底层"],
+  "careers": ["科研", "求职"],
+  "interests": {
+    "world": 3,
+    "science": 5,
+    "ai": 5,
+    "tech": 4,
+    "health": 3,
+    "business": 2,
+    "ideas": 3,
+    "culture": 2,
+    "growth": 3,
+    "life": 2
+  },
+  "rigor": 3,
+  "depth": 3,
+  "language": "both",
+  "regionBalance": 3,
+  "explore": 35,
+  "sourceCap": 2,
+  "dailyCount": 20,
+  "blockers": [],
+  "theme": "auto",
+  "fontSize": "m",
+  "paperTitle": "新知日报",
+  "onboarded": true
+}
